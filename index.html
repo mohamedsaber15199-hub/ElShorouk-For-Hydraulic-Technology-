@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الشروق للهيدروليك | ElShorouk Hydraulic Technology</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #0a2a43;
+            --accent: #f37021;
+            --secondary: #2c3e50;
+            --white: #ffffff;
+            --transition: all 0.3s ease;
+        }
+
+        * { box-sizing: border-box; }
+        body { font-family: 'Cairo', sans-serif; margin: 0; overflow-x: hidden; background-color: #f8f9fa; color: #333; }
+
+        /* الأنميشن الأساسي للهيدر */
+        nav {
+            background: var(--primary);
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0; z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .logo { font-size: 1.6em; font-weight: 800; color: var(--accent); letter-spacing: 1px; }
+        .nav-links a { color: white; text-decoration: none; margin-left: 20px; font-weight: 600; transition: var(--transition); }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* قسم الترحيب مع تأثير الحركة */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(45deg, rgba(10,42,67,0.9), rgba(44,62,80,0.7)), 
+                        url('https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 0 10%;
+        }
+
+        .hero h1 { font-size: 3.5em; margin-bottom: 20px; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+        .hero p { font-size: 1.3em; max-width: 800px; margin-bottom: 30px; opacity: 0.9; }
+
+        .cta-btn {
+            background: var(--accent);
+            color: white;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(243, 112, 33, 0.4);
+        }
+        .cta-btn:hover { transform: scale(1.05); background: #d65a12; }
+
+        /* تنسيق الأقسام */
+        section { padding: 100px 10%; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 2.5em; color: var(--primary); position: relative; display: inline-block; }
+        .section-title h2::after { content: ''; width: 50%; height: 4px; background: var(--accent); position: absolute; bottom: -10px; right: 25%; }
+
+        /* كروت الخدمات مع تأثير Hover */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .service-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--primary);
+        }
+        .service-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); border-top-color: var(--accent); }
+        .service-card i { font-size: 3em; color: var(--accent); margin-bottom: 20px; }
+
+        /* نموذج طلب الواتساب المطور */
+        .order-container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .input-group { margin-bottom: 20px; text-align: right; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--secondary); }
+        input, select { 
+            width: 100%; padding: 15px; border: 2px solid #eee; border-radius: 10px; 
+            font-family: 'Cairo'; transition: var(--transition); font-size: 1em;
+        }
+        input:focus { border-color: var(--accent); outline: none; background: #fffaf7; }
+
+        .btn-send {
+            width: 100%; background: #25D366; color: white; border: none; padding: 18px;
+            font-size: 1.2em; font-weight: bold; border-radius: 10px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 10px; transition: var(--transition);
+        }
+        .btn-send:hover { background: #128C7E; letter-spacing: 1px; }
+
+        footer { background: var(--primary); color: white; padding: 50px 10%; text-align: center; }
+        .footer-info { margin-bottom: 20px; opacity: 0.8; }
+
+        /* لضبط الموبايل */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2em; }
+            nav { padding: 15px 5%; }
+            .nav-links { display: none; } /* يمكن إضافة قائمة موبايل لاحقاً */
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">ELSHOROUK</div>
+        <div class="nav-links">
+            <a href="#about">من نحن</a>
+            <a href="#services">خدماتنا</a>
+            <a href="#order">طلب بستم</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1 data-aos="fade-down">الشروق لتكنولوجيا الهيدروليك</h1>
+        <p data-aos="fade-up" data-aos-delay="200">الريادة في تصنيع وصيانة الأنظمة الهيدروليكية والنيوماتيكية بأعلى دقة هندسية في مصر.</p>
+        <a href="#order" class="cta-btn" data-aos="zoom-in" data-aos-delay="400">ابدأ طلبك الآن</a>
+    </header>
+
+    <section id="about" data-aos="fade-up">
+        <div class="section-title">
+            <h2>عن الشركة</h2>
+        </div>
+        <p style="text-align: center; max-width: 800px; margin: auto; font-size: 1.1em; line-height: 1.8;">
+            تأسست شركة الشروق للهيدروليك لتكون الشريك الموثوق للمصانع والشركات الكبرى. نحن متخصصون في توريد المكونات الإيطالية والألمانية، وتصنيع السلندرات المخصصة التي تتحمل أقسى ظروف التشغيل.
+        </p>
+    </section>
+
+    <section id="services" style="background: #f1f1f1;">
+        <div class="section-title" data-aos="fade-up">
+            <h2>خدماتنا المتميزة</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card" data-aos="flip-left">
+                <i class="fas fa-cogs"></i>
+                <h3>تصنيع السلندرات</h3>
+                <p>تصنيع بساتم هيدروليك حسب الرسم الهندسي بأقطار تصل إلى مقاسات ضخمة.</p>
+            </div>
+            <div class="service-card" data-aos="flip-left" data-aos-delay="200">
+                <i class="fas fa-tools"></i>
+                <h3>صيانة شاملة</h3>
+                <p>عمرة كاملة للبساتم، تغيير طقم الحشو، وتجليخ الأعمدة الكروم.</p>
+            </div>
+            <div class="service-card" data-aos="flip-left" data-aos-delay="400">
+                <i class="fas fa-truck-loading"></i>
+                <h3>توريد المكونات</h3>
+                <p>طلمبات، بلوف تحكم، وفلاتر من أفضل الماركات العالمية.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="order">
+        <div class="section-title" data-aos="fade-up">
+            <h2>تخصيص مواصفات البستم</h2>
+        </div>
+        <div class="order-container" data-aos="zoom-in-up">
+            <div class="input-group">
+                <label><i class="fas fa-ruler-combined"></i> قطر السلندر (Bore) - ملم</label>
+                <input type="number" id="bore" placeholder="مثلاً: 100">
+            </div>
+            <div class="input-group">
+                <label><i class="fas fa-arrows-alt-v"></i> طول الشوط (Stroke) - ملم</label>
+                <input type="number" id="stroke" placeholder="مثلاً: 500">
+            </div>
+            <div class="input-group">
+                <label><i class="fas fa-circle-notch"></i> قطر العمود (Rod) - ملم</label>
+                <input type="number" id="rod" placeholder="مثلاً: 50">
+            </div>
+            <div class="input-group">
+                <label><i class="fas fa-info-circle"></i> نوع التأثير</label>
+                <select id="type">
+                    <option value="Double Acting">Double Acting (شوطين)</option>
+                    <option value="Single Acting">Single Acting (شوط واحد)</option>
+                </select>
+            </div>
+            <button class="btn-send" onclick="sendWhatsApp()">
+                <i class="fab fa-whatsapp"></i> إرسال المواصفات للشركة
+            </button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-info">
+            <p><i class="fas fa-map-marker-alt"></i> العاشر من رمضان - المنطقة الصناعية</p>
+            <p><i class="fas fa-phone"></i> +201156837823</p>
+			<p><i class="fas fa-phone"></i> +201277651136</p>
+        </div>
+        <p>جميع الحقوق محفوظة &copy; 2026 الشروق للهيدروليك</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // تفعيل الأنميشن
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // وظيفة الواتساب
+        function sendWhatsApp() {
+            const phone = "201156837823"; // <--- ضع رقمك هنا
+            const bore = document.getElementById('bore').value || "---";
+            const stroke = document.getElementById('stroke').value || "---";
+            const rod = document.getElementById('rod').value || "---";
+            const type = document.getElementById('type').value;
+
+            const message = `*طلب عرض سعر بستم (الشروق للهيدروليك)*%0A%0A` +
+                            `• القطر: ${bore} ملم%0A` +
+                            `• الشوط: ${stroke} ملم%0A` +
+                            `• قطر العمود: ${rod} ملم%0A` +
+                            `• النوع: ${type}%0A%0A` +
+                            `يرجى التواصل معي للتفاصيل.`;
+
+            window.open(`https://api.whatsapp.com/send?phone=${phone}&text=${message}`, '_blank');
+        }
+    </script>
+</body>
+</html>
